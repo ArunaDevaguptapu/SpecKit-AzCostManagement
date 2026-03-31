@@ -1,0 +1,156 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f0f4f8;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.login-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2.5rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+    color: #1a1a1a;
+  }
+
+  .subtitle {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.25rem;
+    text-align: left;
+  }
+
+  .hint {
+    font-size: 0.8rem;
+    color: #888;
+    text-align: left;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.error-banner {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  text-align: left;
+
+  p {
+    margin: 0;
+    color: #991b1b;
+    font-size: 0.85rem;
+  }
+}
+
+.sign-in-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+  transition: all 0.15s;
+
+  &:hover:not(:disabled) {
+    border-color: #0078d4;
+    background: #f0f6ff;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.welcome {
+  padding: 1rem;
+  background: #f0fdf4;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+
+  p { margin: 0; color: #166534; }
+}
+
+.loading-subs {
+  color: #888;
+  font-size: 0.85rem;
+  padding: 1rem;
+}
+
+.subscription-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sub-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  width: 100%;
+
+  &:hover {
+    border-color: #0078d4;
+    background: #f0f6ff;
+    box-shadow: 0 2px 8px rgba(0, 120, 212, 0.1);
+  }
+
+  .sub-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .sub-id {
+    font-size: 0.75rem;
+    color: #888;
+    font-family: monospace;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.4rem;
+    background: #d1fae5;
+    color: #065f46;
+    border-radius: 4px;
+  }
+}
+
+.sign-out-link {
+  margin-top: 1.5rem;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 0.8rem;
+  text-decoration: underline;
+
+  &:hover { color: #333; }
+}

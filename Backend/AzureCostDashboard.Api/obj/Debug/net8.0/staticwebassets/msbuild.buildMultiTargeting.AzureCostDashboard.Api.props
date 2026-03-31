@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\AzureCostDashboard.Api.props" />
+</Project>

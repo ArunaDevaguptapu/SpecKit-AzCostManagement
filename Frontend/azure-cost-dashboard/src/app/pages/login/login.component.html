@@ -1,0 +1,55 @@
+<div class="login-page">
+  <div class="login-card">
+    <h1>Azure Cost Dashboard</h1>
+    <p class="subtitle">Sign in with your Microsoft account to view your Azure costs.</p>
+
+    @if (auth.error(); as err) {
+      <div class="error-banner">
+        <p>{{ err }}</p>
+      </div>
+    }
+
+    @if (!auth.isLoggedIn()) {
+      <button class="sign-in-btn" (click)="signIn()" [disabled]="auth.isLoading()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 21 21">
+          <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+          <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+          <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+          <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+        </svg>
+        @if (auth.isLoading()) {
+          Signing in...
+        } @else {
+          Sign in with Microsoft
+        }
+      </button>
+    }
+
+    @if (auth.isLoggedIn()) {
+      <div class="welcome">
+        <p>Welcome, <strong>{{ auth.userName() }}</strong></p>
+      </div>
+
+      @if (auth.subscriptions().length === 0) {
+        <p class="loading-subs">Loading subscriptions...</p>
+      }
+
+      @if (auth.subscriptions().length > 0) {
+        <h2>Select a Subscription</h2>
+        <p class="hint">Choose which Azure subscription to monitor:</p>
+
+        <div class="subscription-list">
+          @for (sub of auth.subscriptions(); track sub.subscriptionId) {
+            <button class="sub-card" (click)="selectSubscription(sub)">
+              <span class="sub-name">{{ sub.displayName }}</span>
+              <span class="sub-id">{{ sub.subscriptionId }}</span>
+              <span class="sub-state badge">{{ sub.state }}</span>
+            </button>
+          }
+        </div>
+      }
+
+      <button class="sign-out-link" (click)="auth.logout()">Sign out</button>
+    }
+  </div>
+</div>

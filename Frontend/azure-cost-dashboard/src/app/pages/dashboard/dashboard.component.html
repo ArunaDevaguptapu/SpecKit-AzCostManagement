@@ -1,0 +1,136 @@
+<div class="cost-monitor">
+  <!-- Top bar: subscription selector + summary (always visible) -->
+  <header class="monitor-header">
+    <div class="header-left">
+      <div class="sub-selector">
+        <label for="sub-select">Subscription:</label>
+        <select id="sub-select" (change)="onSubscriptionChange($event)">
+          @for (sub of subscriptions(); track sub.id) {
+            <option [value]="sub.id" [selected]="sub.id === selectedSubscriptionId()">{{ sub.name }}</option>
+          }
+        </select>
+      </div>
+      @if (dashboard(); as data) {
+        <span class="status-text">{{ data.statusMessage }}</span>
+      }
+    </div>
+    @if (dashboard(); as data) {
+      <div class="header-right">
+        <div class="stat-card">
+          <span class="stat-label">Total Monthly Cost</span>
+          <span class="stat-value">{{ formatCost(data.totalMonthlyCost, data.currency) }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Resources</span>
+          <span class="stat-value">{{ data.services.length }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Categories</span>
+          <span class="stat-value">{{ groupedServices().length }}</span>
+        </div>
+      </div>
+    }
+    @if (costExplainer(); as tip) {
+      <p class="cost-explainer">💡 {{ tip }}</p>
+    }
+  </header>
+
+  <div class="monitor-body">
+    <!-- Sidebar (always visible once data loaded) -->
+    @if (dashboard(); as data) {
+      <aside class="sidebar">
+        <h3 class="sidebar-title">Resource Types</h3>
+        @for (group of groupedServices(); track group.category) {
+          <button
+            class="sidebar-item"
+            [class.active]="activeCategory()?.category === group.category"
+            (click)="selectCategory(group.category)">
+            <span class="item-icon">{{ getCategoryIcon(group.category) }}</span>
+            <span class="item-info">
+              <span class="item-name">{{ group.category }}</span>
+              <span class="item-meta">{{ group.count }} · {{ formatCost(group.totalCost, data.currency) }}</span>
+            </span>
+          </button>
+        }
+      </aside>
+    }
+
+    <!-- Main content area -->
+    <section class="main-content">
+      <!-- Loading -->
+      @if (loading()) {
+        <div class="loading-overlay">
+          <div class="spinner"></div>
+          <p>Loading Azure data&hellip;</p>
+        </div>
+      }
+
+      <!-- Error -->
+      @if (error(); as err) {
+        <div class="error-banner">
+          <p>{{ err }}</p>
+          <button (click)="loadDashboard()">Retry</button>
+        </div>
+      }
+
+      @if (!loading() && dashboard(); as data) {
+        @if (activeCategory(); as cat) {
+          <div class="content-header">
+            <div class="content-header-left">
+              <h2>{{ getCategoryIcon(cat.category) }} {{ cat.category }}</h2>
+              <span class="content-summary">{{ cat.count }} resource{{ cat.count === 1 ? '' : 's' }} · {{ formatCost(cat.totalCost, data.currency) }}</span>
+            </div>
+            @if (cat.count > pageSize) {
+              <div class="pagination">
+                <span class="page-info">{{ pageStart() }}–{{ pageEnd() }} of {{ cat.count }}</span>
+                <button
+                  class="page-arrow"
+                  [disabled]="currentPage() === 1"
+                  (click)="goToPage(currentPage() - 1)"
+                  title="Previous">‹</button>
+                <button
+                  class="page-arrow"
+                  [disabled]="currentPage() === totalPages()"
+                  (click)="goToPage(currentPage() + 1)"
+                  title="Next">›</button>
+              </div>
+            }
+          </div>
+
+          @if (pagedServices().length === 0) {
+            <p class="empty-state">No resources in this category.</p>
+          }
+
+          <div class="services-grid">
+            @for (service of pagedServices(); track service.id) {
+              <div class="service-card" [class.unused]="service.isUnused">
+                <div class="card-top">
+                  <div class="card-top-left">
+                    <h4 class="svc-name">{{ service.name }}</h4>
+                    @if (service.lastActivityDate) {
+                      <span class="badge-last-used">Last Used: {{ service.lastActivityDate | date:'MM/dd/yyyy h:mma' }}</span>
+                    }
+                  </div>
+                  <span class="svc-cost">{{ formatCost(service.monthlyCost, service.currency) }}<small>/mo</small></span>
+                </div>
+                <p class="svc-desc">{{ service.description }}</p>
+                <div class="svc-tags">
+                  <span class="tag type-tag">{{ service.type }}</span>
+                  @if (service.usageLevel && service.usageLevel !== 'Unknown') {
+                    <span class="tag" [ngClass]="getUsageBadgeClass(service)">{{ service.usageLevel }} usage</span>
+                  }
+                </div>
+                @if (service.isUnused) {
+                  <div class="notice warn-notice">⚠ Unused: {{ service.unusedReason }}</div>
+                }
+                @if (service.lifecycleBadge) {
+                  <div class="notice info-notice">ℹ {{ service.lifecycleBadge }}: {{ service.lifecycleMessage }}</div>
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+    </section>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="faqs">
+  <h1>Frequently Asked Questions</h1>
+
+  <div class="faq-list">
+    <details class="faq-item" open>
+      <summary>What is Azure Cost Monitor?</summary>
+      <p>Azure Cost Monitor is a lightweight dashboard that connects to your Azure subscriptions and shows you all your running services, their monthly costs, and highlights any unused resources that could be costing you money.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How does it connect to my Azure account?</summary>
+      <p>The backend uses <strong>DefaultAzureCredential</strong>, which picks up your <code>az login</code> session. You simply log in via Azure CLI on the machine running the API, and it securely reads your subscription data using the Azure Resource Manager SDK.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is my data stored anywhere?</summary>
+      <p>No. All data is fetched in real-time from Azure APIs and never stored on disk or in a database. Each time you load the dashboard, fresh data is pulled directly from your Azure subscriptions.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What do the service categories mean?</summary>
+      <p><strong>Compute</strong> — Virtual machines, app services, functions.<br>
+         <strong>Databases</strong> — SQL servers, Cosmos DB, caches.<br>
+         <strong>Storage</strong> — Blob storage, file shares, disks.<br>
+         <strong>Networking</strong> — Virtual networks, load balancers, DNS zones.<br>
+         <strong>Security</strong> — Key vaults, managed identities.<br>
+         <strong>Monitoring</strong> — Application Insights, Log Analytics.<br>
+         <strong>Other</strong> — Everything else.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How are costs calculated?</summary>
+      <p>Costs are pulled from the Azure Cost Management API for the current month-to-date period, grouped by resource type. They represent actual billed costs in USD.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What does "Unused" mean on a service?</summary>
+      <p>A service flagged as unused appears to have no recent activity or zero traffic. These are potential candidates for deletion or scaling down to save costs.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I monitor multiple subscriptions?</summary>
+      <p>Yes! Add comma-separated subscription IDs in <code>appsettings.Development.json</code> under <code>Azure:SubscriptionIds</code>. The Cost Monitor page lets you switch between them via a dropdown.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What if I see "Showing demo data"?</summary>
+      <p>This means the backend could not connect to Azure — either no subscription IDs are configured, or the <code>az login</code> session has expired. Run <code>az login</code> and restart the API to fix this.</p>
+    </details>
+  </div>
+</div>

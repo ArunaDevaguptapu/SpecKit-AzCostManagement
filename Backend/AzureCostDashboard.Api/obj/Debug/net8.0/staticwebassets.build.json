@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "DC26LaGEpBCpxzcH7z8jiHhghx3F94gqtS1+b5NChA8=",
+  "Source": "AzureCostDashboard.Api",
+  "BasePath": "_content/AzureCostDashboard.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
